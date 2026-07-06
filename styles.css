@@ -7,16 +7,19 @@
 /* Basic page setup */
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f7fb;
+  font-family:"Courier New", Arial, Helvetica, sans-serif, s;
+  background-image: url(tetonsbackround2.jpg);
+  background-repeat: no-repeat;
+  background-size: cover; 
+  background-attachment: fixed;
   color: #222;
   line-height: 1.6;
 }
 
 /* Header section */
 header {
-  background-color: #1f5f99;
-  color: white;
+  background-color: cadetblue;
+  color: black;
   text-align: center;
   padding: 30px 20px;
 }
@@ -33,13 +36,13 @@ header h1 {
 
 /* Navigation menu */
 nav {
-  background-color: #163d63;
+  background-color:  rgb(47, 184, 131);
   text-align: center;
   padding: 12px;
 }
 
 nav a {
-  color: white;
+  color: black;
   text-decoration: none;
   font-weight: bold;
   margin: 0 12px;
@@ -49,7 +52,7 @@ nav a {
 
 nav a:hover {
   background-color: white;
-  color: #163d63;
+  color: black;
 }
 
 /* Main content area */
@@ -61,15 +64,15 @@ main {
 
 /* Content cards */
 .card {
-  background-color: white;
-  border: 1px solid #ddd;
+  background-color: cadetblue;
+  border: 1px solid #000000;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
 }
 
 .card h2 {
-  color: #1f5f99;
+  color: rgb(0, 0, 0);
   margin-top: 0;
 }
 
@@ -83,8 +86,8 @@ img {
 
 /* Footer */
 footer {
-  background-color: #163d63;
-  color: white;
+  background-color: rgb(47, 184, 131);
+  color: black;
   text-align: center;
   padding: 15px;
   margin-top: 30px;
