@@ -15,6 +15,30 @@
     font-family:'Courier New', Courier, monospace;
 }
 
+#minimum-field {
+    background-color: cadetblue;
+    color: black;
+    border: none;
+    width: 120px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 18px;
+    text-align: center;
+    
+}
+
+#maximum-field {
+    background-color: cadetblue;
+    color: black;
+    border: none;
+    width: 120px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 18px;
+    text-align: center;
+    
+}
+
 #num-field {
     background-color: cadetblue;
     color: black;
