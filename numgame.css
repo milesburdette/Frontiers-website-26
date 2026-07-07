@@ -1,0 +1,55 @@
+.game-card {
+    background-color: cadetblue;
+}
+
+.game-box {
+    background-color: rgb(47, 184, 131);
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.game-box label {
+    font-weight: bold;
+    font-family:'Courier New', Courier, monospace;
+}
+
+#num-field {
+    background-color: cadetblue;
+    color: black;
+    border: none;
+    width: 120px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 18px;
+    text-align: center;
+    
+}
+
+button {
+    background-color: cadetblue;
+    color: black;
+    border:none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+
+button:hover {
+    background-color: lightblue;
+}
+
+#message-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
+
+#guess-count-text {
+    font-weight: bold;
+}

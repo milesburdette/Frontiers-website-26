@@ -7,13 +7,17 @@
 /* Basic page setup */
 body {
   margin: 0;
-  font-family:"Courier New", Arial, Helvetica, sans-serif, s;
   background-image: url(tetonsbackround2.jpg);
+  font-family: 'Courier New', Courier, monospace;
   background-repeat: no-repeat;
   background-size: cover; 
   background-attachment: fixed;
   color: #222;
   line-height: 1.6;
+}
+
+p {
+  font-family: monospace;
 }
 
 /* Header section */
@@ -27,6 +31,7 @@ header {
 header h1 {
   margin: 0;
   font-size: 36px;
+  font-family:'Courier New', Courier, monospace;
 }
 
 .tagline {
@@ -36,7 +41,7 @@ header h1 {
 
 /* Navigation menu */
 nav {
-  background-color:  rgb(47, 184, 131);
+  background-color: rgb(47, 184, 131);
   text-align: center;
   padding: 12px;
 }
@@ -74,6 +79,7 @@ main {
 .card h2 {
   color: rgb(0, 0, 0);
   margin-top: 0;
+  font-family:'Courier New', Courier, monospace;
 }
 
 /* Images */
