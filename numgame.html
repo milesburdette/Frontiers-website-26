@@ -12,7 +12,7 @@
     
   <header>
     <h1>Number Game</h1>
-    <p class="tagline">Guess the secret number between 1-100</p>
+    <p class="tagline">Guess the secret number within a set range</p>
   </header>
 
   <nav>
@@ -20,20 +20,26 @@
     <a href="aboutme.html">About Me</a>
     <a href="mytown.html">My Town</a>
     <a href="numgame.html">Number Game</a>
+    <a href="wordgame.html">Word Game</a>
   </nav>
 
  <main>
     <section class="card game-card">
       <h2>Number Guessing Game</h2>
-      <p>Try to guess the secret number bewteen 1-100. Enter you guess below.</p>
+      <p>Try to guess the secret number within your set range. Enter you guess below.</p>
       <p>The game will tell you if your guess is too low, too high, or correct.</p>
      
       <div class="game-box">
         <label for="minimum-field">Minimum:</label>
         <input type="number" id="minimum-field">
+        <span id="min-error" style="color: #ff4d4d; display: none; margin-left: 10px;">⚠️ Enter a number</span>
         <br>
         <label for="maximum-field">Maximum:</label>
         <input type="number" id="maximum-field">
+        <span id="max-error" style="color: #ff4d4d; display: none; margin-left: 10px;">⚠️ Enter a number</span>
+        <br>
+
+        <button id="update-range-button" onclick="updateRange()" style="margin-bottom: 15px;">Set New Range</button>
         <br>
         <label for="num-field">Enter you guess:</label>
         <input type="number" id="num-field" min="1" max="100">
@@ -47,6 +53,9 @@
     </section>
  </main>
 
+ <footer>
+    <p>Created by Miles Burdette.</p>
+  </footer>
 
  <script src="numgame.js"></script>
 

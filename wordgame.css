@@ -1,0 +1,33 @@
+#guess-field {
+    background-color: rgb(47, 184, 131);
+    color: black;
+    border: none;
+    width: 120px;
+    padding: 5px;
+    margin: 10px;
+    font-size: 15px;
+    text-align: center;
+    
+}
+
+.game-card {
+    text-align:"center";
+}
+
+#sercet-display {
+    margin: 20px 0;
+}
+
+#secret-display span {
+    display: inline-block;
+    background-color: #eeeeee;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    margin: 4px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align:center;
+}

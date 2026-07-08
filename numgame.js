@@ -3,8 +3,10 @@ const messageText = document.getElementById('message-text');
 const guessCountText = document.getElementById('guess-count-text');
 const guessButton = document.getElementById('guess-button');
 const resetButton = document.getElementById('reset-button')
-const maxField = document.getElementById('maximum-field');
 const minField = document.getElementById('minimum-field');
+const maxField = document.getElementById('maximum-field');
+const minError = document.getElementById('min-error');
+const maxError = document.getElementById('max-error');
 
 //set min and max values
 let min=1;
@@ -22,6 +24,51 @@ if (window.confetti) {
     });
 }
 
+
+function updateRange() {
+    const minInputValue = parseInt(minField.value);
+    const maxInputValue = parseInt(maxField.value);
+    let isValid = true;
+
+    // Validate Minimum box
+    if (isNaN(minInputValue)) {
+        minError.style.display = 'inline';
+        isValid = false;
+    } else {
+        minError.style.display = 'none';
+    }
+
+    // Validate Maximum box
+    if (isNaN(maxInputValue)) {
+        maxError.style.display = 'inline';
+        isValid = false;
+    } else {
+        maxError.style.display = 'none';
+    }
+
+    // Extra validation: Make sure min isn't higher or equal to max
+    if (isValid && minInputValue >= maxInputValue) {
+        maxError.textContent = "⚠️ Max must be greater than Min";
+        maxError.style.display = 'inline';
+        isValid = false;
+    } else {
+        maxError.textContent = "⚠️ Enter a number"; // Reset warning text back to default
+    }
+
+    // If both boxes have valid numbers, update our game boundaries and restart
+    if (isValid) {
+        min = minInputValue;
+        max = maxInputValue;
+        
+        // This naturally triggers your existing function to pick a new number 
+        // with the new min and max values, resetting the guess counter!
+        loadGame(); 
+        
+        // Update the screen text to reflect the brand new range
+        messageText.textContent = `Range updated! Guess a number between ${min} and ${max}.`;
+    }
+}
+
 function loadGame() {
     secret = Math.floor(Math.random() * (max-min+1)) + min;
     guessCount = 0;
@@ -29,11 +76,8 @@ function loadGame() {
     guessCountText.textContent = "Guess Count: 0";
     numField.value = '';
     numField.textContent = '';
-    minField.value = document.getElementById('minimum-field');
-    maxField.value = document.getElementById('maximum-field');
     console.log("Secret Number is: " + secret) //for debugging
-}   console.log("min: " + minField) //for debugging
-    console.log("max: " + maxField) //for debugging
+}
 
 function makeGuess() {
     const guess = parseInt(numField.value);
@@ -67,17 +111,11 @@ numField.addEventListener('keypress', function(event) {
     }
 });
 
-minField.addEventListener('keypress', function(event) {
-    if (event.key === 'Enter') {
-        makeGuess();
-    }
-});
-
-maxField.addEventListener('keypress', function(event) {
-    if (event.key === 'Enter') {
-        makeGuess();
-    }
-});
 
 
+// Set the initial visual numbers in the boxes on page load
+minField.value = min;
+maxField.value = max;
+
+// Start the game for the first time
 loadGame();
