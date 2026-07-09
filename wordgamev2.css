@@ -1,0 +1,127 @@
+#guess-field {
+    background-color: rgb(47, 184, 131);
+    color: black;
+    border: none;
+    width: 120px;
+    padding: 5px;
+    margin: 10px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.game-card {
+    text-align: center;
+}
+
+button {
+    background-color: rgb(47, 184, 131);
+    color: black;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input {
+    font-size: 18px;
+    padding: 8px;
+    width: 140px;
+    margin: 8px;
+    text-transform: uppercase;
+    font-family: 'Courier New';
+}
+
+button:hover {
+    background-color: lightblue;
+}
+
+#message-text {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: rgb(47, 184, 131);
+    color: black;
+}
+
+td, th {
+    border: 1px solid black;
+    text-align: center;
+    padding: 10px;
+}
+
+.correct-demo {
+    background-color: rgb(12, 177, 12);
+    color: white;
+    font-weight: bold;
+}
+
+.close-demo {
+    background-color: #e6c200;
+    color: white;
+    font-weight: bold;
+}
+
+.wrong-demo {
+    background-color: #565758;
+    color: white;
+    font-weight: bold;
+}
+
+/* Grid Design layout */
+#game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.board-row {
+    display: flex;
+    gap: 6px;
+}
+
+.board-cell {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #3a3a3c;
+    background-color: #121213;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Status evaluation classes dynamically controlled via v2 scripts */
+.correct {
+    background-color: rgb(12, 177, 12) !important;
+    border-color: rgb(12, 177, 12) !important;
+    color: white !important;
+}
+
+.close {
+    background-color: #e6c200 !important;
+    border-color: #e6c200 !important;
+    color: white !important;
+}
+
+.wrong {
+    background-color: #565758 !important;
+    border-color: #565758 !important;
+    color: white !important;
+}
