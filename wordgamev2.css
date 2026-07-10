@@ -125,3 +125,8 @@ td, th {
     border-color: #565758 !important;
     color: white !important;
 }
+
+.password {
+    width: 120px;
+    background-color: rgb(47, 184, 131);
+}

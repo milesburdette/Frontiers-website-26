@@ -23,6 +23,16 @@
         <a href="wordgamev2.html">Word Game</a>
     </nav>
 
+    <section class="card">
+        <h2>Paste your WPI API key below. The key is only saved in this browser using <code>localStorage</code>.
+        </h2>
+        <label for="api-key-field">WPI API Key:</label>
+        <input type="password" id="api-key-field" placeholder="Enter your API key">
+        <button onclick="saveApiKey()">Save API key</button>
+        <button onclick="clearApiKey()">Clear API key</button>
+        <p>Do not publish your API key on Github or share it with others</p>
+    </section>
+
     <main>
         <section class="card game-card">
             <h2>Word Guessing Game</h2>
@@ -54,8 +64,10 @@
             <input type="text" id="guess-field" maxlength="5" placeholder="APPLE">
             <button onclick="checkGuess()">Check Word</button>
             <button onclick="startGame()">New Word</button>
+            <button onclick="askForHint()">Ask AI for hint</button>
 
             <p id="message-text">Enter a 5 letter word.</p>
+            <p id="hint-text"></p>
             <br>
 
             <input type="file" id="word-list-file" accept=".txt">
