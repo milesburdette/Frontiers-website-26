@@ -199,8 +199,8 @@ async function askQwen(prompt) {
     }
 
     const response = await fetch(WPI_QWEN_URL, {
-        method: "Post",
-        hearders: {
+        method: "POST",
+        headers: {
             "Authorization": `Bearer ${apiKey}`,
             "Content-Type": "application/json"
         },
