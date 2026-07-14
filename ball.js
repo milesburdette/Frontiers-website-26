@@ -29,7 +29,7 @@ class Ball {
         }
     }
 
-    bounceOffLeftPaddle(paddle, paddleForce) {
+    bounceOffLeftPaddle(paddle) {
         const ballLeft = thix.x - this.radius;
         const ballTop = this.y - this.radius;
         const ballBottom = this.y + this.radius;
@@ -48,24 +48,31 @@ class Ball {
         return true;
     }
 
-    bounceOffRightPaddle(paddle, paddleForce) {
+    bounceOffRightPaddle(paddle) {
         const ballRight = thix.x + this.radius;
         const ballTop = this.y - this.radius;
         const ballBottom = this.y + this.radius;
 
-        const paddleLeft = paddle.x - paddle.width;
+        const paddleLeft = paddle.x;
         const paddleTop = paddle.y;
         const paddleBottom = paddle.y + paddle.height;
 
-        if (ballRight < paddleRight) return false;
+        if (ballRight < paddleLeft) return false;
         if (ballBottom < paddleTop) return false;
         if (ballTop > paddleBottom) return false;
 
-        if (this.vx < 0) {
-            this.vx = Math.abs(this.vx);
+        if (this.vx > 0) {
+            this.vx = -Math.abs(this.vx);
         }
         return true;
     }
 
+    isPastLeftWall() {
+        return this.x + this.radius < 0;
+    }
+
+    isPastRightWall() {
+        return this.x - this.radius > boardWidth;
+    }
 
 }

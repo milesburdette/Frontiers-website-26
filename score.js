@@ -18,6 +18,6 @@ class Score {
     }
 
     getScore() {
-        
+        return `${this.left} : ${this.right}`;
     }
 } 
