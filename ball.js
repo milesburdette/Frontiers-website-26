@@ -1,7 +1,9 @@
 class Ball {
-    construstor(x, y, vx, vy, radius, color,) {
+    constructor(x, y, vx, vy, radius, color) {
         this.x = x;
         this.y = y;
+        this.vx = vx;
+        this.vy = vy;
         this.radius = radius;
         this.color = color;
     }
@@ -31,7 +33,7 @@ class Ball {
     }
 
     bounceOffLeftPaddle(paddle) {
-        const ballLeft = thix.x - this.radius;
+        const ballLeft = this.x - this.radius;
         const ballTop = this.y - this.radius;
         const ballBottom = this.y + this.radius;
 
@@ -50,7 +52,7 @@ class Ball {
     }
 
     bounceOffRightPaddle(paddle) {
-        const ballRight = thix.x + this.radius;
+        const ballRight = this.x + this.radius;
         const ballTop = this.y - this.radius;
         const ballBottom = this.y + this.radius;
 
@@ -72,7 +74,7 @@ class Ball {
         return this.x + this.radius < 0;
     }
 
-    isPastRightWall() {
+    isPastRightWall(boardWidth) {
         return this.x - this.radius > boardWidth;
     }
 

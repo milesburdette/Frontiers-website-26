@@ -12,7 +12,7 @@ class PongGame {
         this.paddleHeight = 100;
         this.paddleSpeed = 5;
 
-        this.ballllRadius = 12.5;
+        this.ballRadius = 12.5;
         this.ballSpeed = 1;
 
         this.timerId = null;
@@ -29,9 +29,9 @@ class PongGame {
         );
 
         this.resetButton.addEventListener("click", () => this.resetGame());
-        //this.updateScore();
+        this.updateScore();
         this.draw();
-        //this.start();
+        this.start();
 
     }
 
@@ -58,23 +58,16 @@ class PongGame {
 
     resetBall() {
         const direction = Math.random() < 0.5 ? -1 : 1;
-        const veritcleDireection = Math.random() < 0.5 ? -1 : 1;
+        const verticleDirection = Math.random() < 0.5 ? -1 : 1;
 
         this.ball = new Ball(
             this.boardWidth / 2,
             this.boardHeight / 2,
             this.ballSpeed * direction,
-            this.ballSpeed * veritcleDireection,
-            this.ballllRadius,
-            "green"
+            this.ballSpeed * verticleDirection,
+            this.ballRadius,
+            "hotpink"
         )
-    }
-
-
-    resetGame() {
-        this.stop();
-        this.score.reset();
-
     }
 
     clearBoard() {
@@ -82,11 +75,74 @@ class PongGame {
         this.ctx.fillRect(0, 0, this.boardWidth, this.boardHeight);
     }
     draw() {
-        // this.clearBoard();
+        this.clearBoard();
         this.ball.draw(this.ctx);
         this.leftPaddle.draw(this.ctx);
         this.rightPaddle.draw(this.ctx);
 
+    }
+
+    start() {
+        this.timerId = setInterval( () => this.gameLoop(), 10);
+    }
+
+    stop() {
+        if (this.timerId !== null) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+        }
+    }
+
+    gameLoop() {
+        this.update();
+        this.draw();
+    }
+
+    update() {
+        this.leftPaddle.move();
+        this.rightPaddle.move();
+        this.ball.bounceOffTopAndBottom(this.boardHeight);
+        this.ball.bounceOffLeftPaddle(this.leftPaddle);
+        this.ball.bounceOffRightPaddle(this.rightPaddle);
+        this.ball.move();
+        this.checkScore()
+    }
+
+    updateScore() {
+        this.scoreboard.innerHTML = this.score.getScore();
+    }
+
+    checkScore() {
+        if (this.ball.isPastLeftWall()) {
+            this.score.rightScore();
+            this.afterScore();
+        }
+        if (this.ball.isPastRightWall(this.boardWidth)) {
+            this.score.leftScore();
+            this.afterScore();
+        }
+    }
+
+    afterScore() {
+        this.updateScore();
+        this.resetPaddles();
+        this.resetBall();
+    }
+
+    resetPaddles() {
+        const centerY = this.boardHeight / 2 - this.paddleHeight / 2;
+        this.leftPaddle.reset(centerY);
+        this.rightPaddle.reset(centerY);
+    }
+
+    resetGame() {
+        this.stop();
+        this.score.reset();
+        this.updateScore();
+        this.resetPaddles();
+        this.resetBall();
+        this.draw();
+        this.start();
     }
 
 }

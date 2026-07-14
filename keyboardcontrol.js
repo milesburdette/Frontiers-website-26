@@ -4,7 +4,7 @@ class keyBoardControls {
         this.rightPaddle = rightPaddle;
         this.speed = speed
 
-        this.UP_ARROR = "ArrowUp";
+        this.UP_ARROW = "ArrowUp";
         this.DOWN_ARROW = "ArrowDown";
         this.W_KEY = "w";
         this.S_KEY = "s";
