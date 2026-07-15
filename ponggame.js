@@ -4,6 +4,21 @@ class PongGame {
         this.ctx = this.canvas.getContext("2d");
         this.scoreboard = document.getElementById("scoreboard");
         this.resetButton = document.getElementById("resetbutton");
+        this.onePlayerBtn = document.getElementById("onePlayerBtn");
+        this.twoPlayerBtn = document.getElementById("twoPlayerBtn");
+        this.mode = "2P";
+        this.difficultySelect = document.getElementById("difficulty");
+        this.difficulty = "normal";
+
+        this.difficultySettings = {
+            easy:   { ballSpeed: 1.5,   aiSpeed: 3, aiDeadZone: 20, aiUpdateInterval: 20, aiError: 80 },
+            normal: { ballSpeed: 2,   aiSpeed: 5, aiDeadZone: 15, aiUpdateInterval: 10, aiError: 30 },
+            hard:   { ballSpeed: 3, aiSpeed: 8, aiDeadZone: 5,  aiUpdateInterval: 1,  aiError: 0  }
+        };
+
+        this.aiTargetY = this.boardHeight / 2;
+
+        this.aiFrameCount = 0;
 
         this.boardWidth = 500;
         this.boardHeight = 500;
@@ -13,7 +28,7 @@ class PongGame {
         this.paddleSpeed = 5;
 
         this.ballRadius = 12.5;
-        this.ballSpeed = 1;
+        this.ballSpeed = 2;
 
         this.timerId = null;
         this.canvas.width = this.boardWidth;
@@ -29,6 +44,9 @@ class PongGame {
         );
 
         this.resetButton.addEventListener("click", () => this.resetGame());
+        this.onePlayerBtn.addEventListener("click", () => this.setMode("1P"));
+        this.twoPlayerBtn.addEventListener("click", () => this.setMode("2P"));
+        this.difficultySelect.addEventListener("change", (event) => this.setDifficulty(event.target.value));
         this.updateScore();
         this.draw();
         this.start();
@@ -100,12 +118,46 @@ class PongGame {
 
     update() {
         this.leftPaddle.move();
+        if (this.mode === "1P") {
+            this.updateAI();
+        }
         this.rightPaddle.move();
         this.ball.bounceOffTopAndBottom(this.boardHeight);
         this.ball.bounceOffLeftPaddle(this.leftPaddle);
         this.ball.bounceOffRightPaddle(this.rightPaddle);
         this.ball.move();
         this.checkScore()
+    }
+
+    setMode(mode) {
+        this.mode = mode;
+        this.rightPaddle.stop();
+    }
+
+     setDifficulty(difficulty) {
+        this.difficulty = difficulty;
+        this.ballSpeed = this.difficultySettings[difficulty].ballSpeed;
+        this.resetBall();
+    }
+
+    updateAI() {
+        const settings = this.difficultySettings[this.difficulty];
+        this.aiFrameCount++;
+
+        if (this.aiFrameCount % settings.aiUpdateInterval === 0) {
+            const error = (Math.random() * 2 - 1) * settings.aiError;
+            this.aiTargetY = this.ball.y + error;
+        }
+
+        const paddleCenter = this.rightPaddle.y + this.rightPaddle.height / 2;
+
+        if (this.aiTargetY < paddleCenter - settings.aiDeadZone) {
+            this.rightPaddle.moveUp(settings.aiSpeed);
+        } else if (this.aiTargetY > paddleCenter + settings.aiDeadZone) {
+            this.rightPaddle.moveDown(settings.aiSpeed);
+        } else {
+            this.rightPaddle.stop();
+        }
     }
 
     updateScore() {

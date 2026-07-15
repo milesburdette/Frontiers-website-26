@@ -23,8 +23,8 @@ class Paddle {
             return;
         }
 
-        if (newY + this.height > this.boardheight) {
-            this.y = this.boardheight - this.height;
+        if (newY + this.height > this.boardHeight) {
+            this.y = this.boardHeight - this.height;
             return;
         }
         this.y = newY;

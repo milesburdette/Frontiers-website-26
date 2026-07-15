@@ -20,3 +20,17 @@ h1 {
     height: 50px;
     font-family: 'Courier New', Courier, monospace;
 }
+
+#mode-select {
+    margin-top: 10px;
+}
+
+#mode-select button {
+    cursor: pointer;
+    border-radius: 15px;
+    width: 100px;
+    height: 50px;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0 5px;
+    background-color: rgb(47, 184, 131);
+}
