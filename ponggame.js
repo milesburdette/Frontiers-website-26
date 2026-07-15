@@ -11,25 +11,23 @@ class PongGame {
         this.difficulty = "normal";
 
         this.difficultySettings = {
-            easy:   { ballSpeed: 1.5,   aiSpeed: 3, aiDeadZone: 20, aiUpdateInterval: 20, aiError: 80 },
-            normal: { ballSpeed: 2,   aiSpeed: 5, aiDeadZone: 15, aiUpdateInterval: 10, aiError: 30 },
-            hard:   { ballSpeed: 3, aiSpeed: 8, aiDeadZone: 5,  aiUpdateInterval: 1,  aiError: 0  }
+            easy:   { ballSpeed: 1.5,   aiSpeed: 1.8, aiDeadZone: 19, aiUpdateInterval: 18, aiError: 80 },
+            normal: { ballSpeed: 2.5,   aiSpeed: 3, aiDeadZone: 17, aiUpdateInterval: 13, aiError: 40 },
+            hard:   { ballSpeed: 5, aiSpeed: 8, aiDeadZone: 5,  aiUpdateInterval: 1,  aiError: 0  }
         };
-
-        this.aiTargetY = this.boardHeight / 2;
 
         this.aiFrameCount = 0;
 
         this.boardWidth = 500;
         this.boardHeight = 500;
+        this.aiTargetY = this.boardHeight / 2;
 
         this.paddleWidth = 25;
         this.paddleHeight = 100;
         this.paddleSpeed = 5;
 
         this.ballRadius = 12.5;
-        this.ballSpeed = 2;
-
+        this.ballSpeed = this.difficultySettings.normal.ballSpeed;
         this.timerId = null;
         this.canvas.width = this.boardWidth;
         this.canvas.height = this.boardHeight

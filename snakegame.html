@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Student Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="snakegame.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Snake Game</h1>
+        <p class="tagline">Welcome to Snake Game. Use WSAD keys top control the snake. </p>
+        
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="mytown.html">My Town</a>
+        <a href="numgame.html">Number Game</a>
+        <a href="wordgamev2.html">Word Game</a>
+        <a href="ponggame.html">Pong Game</a>
+        <a href="snakegame.html">Snake Game</a>
+    </nav>
+
+     <main>
+        <section class="card game-card">
+           <h1 id=snake-game>Snake Game</h1>
+           <div class="heading">
+                <span id="current-score">Score: 0</span>
+                <bbutton id="custom-btn">Customize</bbutton>
+                <span id="high-score">High Score: 0</span>
+           </div>
+            <div id="gameboard"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created by Miles Burdette.</p>
+    </footer>
+
+    <script src="SnakeGame.js"></script>
+    <script src="Food.js"></script>
+    <script src="Snake.js"></script>
+    <script src="SnakeControls.js"></script>
+    
+</body>
+</html>
