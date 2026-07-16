@@ -8,7 +8,7 @@ class SnakeGame{
 
         this.score = 0;
         this.highScore = localStorage.getItem("high-score") || 0;
-        this.highScoreTag.innerText = `High Score: ${this.highScore}`
+        this.updateScoreBoard();
         this.timerId = null;
 
         this.snakeX = this.randomPosition();
@@ -19,18 +19,29 @@ class SnakeGame{
 
         this.foodX = this.randomPosition();
         this.foodY = this.randomPosition();
-        if (this.foodX === this.snakeX && this.foodY === this.snakeY) {
-            this.foodX = this.randomPosition();
-            this.foodY = this.randomPosition();
-        }
 
         this.createObjects();
+        this.placeFood();
         this.controls = new SnakeControls(this.snake);
         this.draw();
         this.start();
     }
+    updateScoreBoard(){
+        this.scoreTag.innerText = `Score: ${this.score}`;
+        this.highScoreTag.innerText = `High Score: ${this.highScore}`;
+    }
+
+    increaseScore(points = 1){
+        this.score += points;
+        if (this.score > this.highScore){
+            this.highScore = this.score;
+            localStorage.setItem("high-score", String(this.highScore));
+        }
+        this.updateScoreBoard();
+    }
+
     randomPosition(){
-        return Math.floor((Math.random() * this.gridSide) + 1);
+        return Math.floor(Math.random() * this.gridSide) + 1;
     }
     createObjects(){
         this.snake = new Snake(
@@ -46,8 +57,24 @@ class SnakeGame{
             "red"
         );
     }
+
+    placeFood(){
+        do {
+            this.foodX = this.randomPosition();
+            this.foodY = this.randomPosition();
+        } while (this.isOccupied(this.foodX, this.foodY));
+
+        this.food.x = this.foodX;
+        this.food.y = this.foodY;
+    }
+
+    isOccupied(x, y){
+        return this.snake.snakeBody.some(([bodyX, bodyY]) => bodyX === x && bodyY === y);
+    }
     draw(){
         let foodHtml = `<div style="background-color: ${this.food.color}; grid-area: ${this.food.y} / ${this.food.x}"></div>`;
+        let total = foodHtml + this.drawSnake();
+        console.log (total)
         this.canvas.innerHTML = foodHtml + this.drawSnake();
     }
     drawSnake(){
@@ -56,6 +83,7 @@ class SnakeGame{
         for (let i = 0; i < snakeBody.length; i++){
             if (i !== 0 && snakeBody[0][1] === snakeBody[i][1] && snakeBody[0][0] === snakeBody[i][0]){
                 this.gameOver();
+                return snakeHtml;
             }
             snakeHtml += `<div style="background-color: ${this.snake.color}; grid-area: ${snakeBody[i][1]} / ${snakeBody[i][0]}"></div>`;
         }
@@ -67,6 +95,7 @@ class SnakeGame{
             this.timerId = null
         }
         alert("Game Over!");
+        location.reload();
     }
     start(){
         this.timerId = setInterval(() => this.gameLoop(this.gridSide), this.snakeSpeed);
@@ -74,12 +103,16 @@ class SnakeGame{
     gameLoop(side){
         if (this.snake.move(side)){
             this.gameOver();
+            return;
         }
         this.draw();
+
         if (this.snake.headX === this.food.x && this.snake.headY === this.food.y){
-            this.food.changeFoodPosition(this.gridSide);
+            this.placeFood();
             this.snake.growSnake(this.food.x, this.food.y);
+            this.increaseScore();
         }
+        
     }
 }
 window.addEventListener("DOMContentLoaded", () => {

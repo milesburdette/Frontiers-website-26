@@ -15,7 +15,7 @@ class Snake{
         this.headY = newY;
         this.headX = newX;
 
-        for (let i = this.snakeBody.lngth - 1; i> 0; i--) {
+        for (let i = this.snakeBody.length - 1; i> 0; i--) {
             this.snakeBody[i] = this.snakeBody[i - 1];
         }
 
@@ -24,6 +24,8 @@ class Snake{
         if (newX <= 0 || newY <= 0 || this.headX > side || this.headY > side) {
             return true;
         }
+
+        return false;
     }
 
     moveUp(vx, vy) {
